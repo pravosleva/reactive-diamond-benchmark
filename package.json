@@ -1,0 +1,29 @@
+{
+  "name": "reactive-diamond-benchmark",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bench": "bash bench.sh",
+    "upd:svg": "node generate-svg.mjs && node generate-png.mjs && node update-readme.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@angular/core": "^22.3.0",
+    "@pravosleva/reactive-engine": "3.0.6-alpha.1",
+    "@preact/signals-core": "^1.14.5",
+    "@reatom/core": "^1001.3.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@solidjs/signals": "^2.0.4",
+    "@vue/reactivity": "^3.5.46",
+    "alien-signals": "^3.2.1",
+    "effector": "^23.5.2",
+    "mobx": "^7.1.8",
+    "mol_wire_lib": "^1.0.1859",
+    "rxjs": "^7.8.2",
+    "svelte": "^5.59.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.13.10",
+    "typescript": "5.8.2"
+  }
+}

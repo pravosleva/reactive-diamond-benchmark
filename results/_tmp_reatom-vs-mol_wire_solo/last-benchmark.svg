@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="807" viewBox="0 0 980 807">
+  <rect width="100%" height="100%" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5" />
+  <text x="32" y="44" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="20" font-weight="700">Reactive Engines Diamond Frame Latency Benchmark (9-Node Graph)</text>
+  <text x="32" y="68" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="12">Node.js v22.20.0 (linux x64) | Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz | Isolated V8 (--expose-gc)</text>
+  <text x="32" y="96" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11" font-weight="700">RANK  ENGINE &amp; FRAME METRICS</text>
+  <text x="455" y="96" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11" font-weight="700">FRAME LATENCY EFFICIENCY (LOWER = BETTER)</text>
+  <text x="942" y="96" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11" font-weight="700">SCORE / RATIO</text>
+  <line x1="20" y1="105" x2="960" y2="105" stroke="#21262d" stroke-width="1" />
+  <g transform="translate(0, 115)">
+    <rect x="20" y="2" width="940" height="50" rx="8" fill="#161b22" />
+    <text x="42" y="34" fill="#10b981" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#1</text>
+    <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="700">@preact/signals-core v1.14.5</text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Create: 41.7 µs | Frame p50: 11.98 µs | p95: <tspan fill="#38bdf8">24.09 µs</tspan> | Alloc: 664 B</text>
+    <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
+    <rect x="455" y="21" width="280" height="12" rx="4" fill="#10b981" />
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">143.87 µs</text>
+    <text x="942" y="32" text-anchor="end" fill="#10b981" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">1.00×</text>
+  </g>
+  <g transform="translate(0, 171)">
+    <rect x="20" y="2" width="940" height="50" rx="8" fill="#0d1117" />
+    <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#2</text>
+    <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">alien-signals v3.2.1</text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Create: 39.49 µs | Frame p50: 11.84 µs | p95: <tspan fill="#38bdf8">27.79 µs</tspan> | Alloc: 872 B</text>
+    <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
+    <rect x="455" y="21" width="275" height="12" rx="4" fill="#3b82f6" />
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">146.23 µs</text>
+    <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">1.02×</text>
+  </g>
+  <g transform="translate(0, 227)">
+    <rect x="20" y="2" width="940" height="50" rx="8" fill="#161b22" />
+    <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#3</text>
+    <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">@angular/core (Signals) v22.3.0</text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Create: 42.56 µs | Frame p50: 12.77 µs | p95: <tspan fill="#38bdf8">19.13 µs</tspan> | Alloc: 464 B</text>
+    <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
+    <rect x="455" y="21" width="274" height="12" rx="4" fill="#3b82f6" />
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">146.87 µs</text>
+    <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">1.02×</text>
+  </g>
+  <g transform="translate(0, 283)">
+    <rect x="20" y="2" width="940" height="50" rx="8" fill="#0d1117" />
+    <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#4</text>
+    <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">@pravosleva/reactive-engine v3.0.6-alpha.1</text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Create: 61.63 µs | Frame p50: 15.14 µs | p95: <tspan fill="#38bdf8">39.38 µs</tspan> | Alloc: 704 B</text>
+    <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
+    <rect x="455" y="21" width="211" height="12" rx="4" fill="#64748b" />
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">190.79 µs</text>
+    <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">1.33×</text>
+  </g>
+  <g transform="translate(0, 339)">
+    <rect x="20" y="2" width="940" height="50" rx="8" fill="#161b22" />
+    <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#5</text>
+    <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">@vue/reactivity v3.5.46</text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Create: 69.47 µs | Frame p50: 18.5 µs | p95: <tspan fill="#38bdf8">31.54 µs</tspan> | Alloc: 608 B</text>
+    <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
+    <rect x="455" y="21" width="186" height="12" rx="4" fill="#64748b" />
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">216.59 µs</text>
+    <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">1.51×</text>
+  </g>
+  <g transform="translate(0, 395)">
+    <rect x="20" y="2" width="940" height="50" rx="8" fill="#0d1117" />
+    <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#6</text>
+    <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">MobX v7.1.8</text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Create: 194.24 µs | Frame p50: 60.46 µs | p95: <tspan fill="#f87171">129.46 µs</tspan> | Alloc: 2512 B</text>
+    <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
+    <rect x="455" y="21" width="55" height="12" rx="4" fill="#64748b" />
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">734.03 µs</text>
+    <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">5.10×</text>
+  </g>
+  <g transform="translate(0, 451)">
+    <rect x="20" y="2" width="940" height="50" rx="8" fill="#161b22" />
+    <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#7</text>
+    <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">Reatom (@reatom/core) v1001.3.0</text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Create: 113.62 µs | Frame p50: 72.02 µs | p95: <tspan fill="#f87171">110.35 µs</tspan> | Alloc: 6608 B</text>
+    <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
+    <rect x="455" y="21" width="49" height="12" rx="4" fill="#64748b" />
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">830.58 µs</text>
+    <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">5.77×</text>
+  </g>
+  <g transform="translate(0, 507)">
+    <rect x="20" y="2" width="940" height="50" rx="8" fill="#0d1117" />
+    <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#8</text>
+    <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">Effector v23.5.2</text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Create: 432.08 µs | Frame p50: 74.34 µs | p95: <tspan fill="#f87171">160.17 µs</tspan> | Alloc: 14488 B</text>
+    <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
+    <rect x="455" y="21" width="45" height="12" rx="4" fill="#64748b" />
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">903.57 µs</text>
+    <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">6.28×</text>
+  </g>
+  <g transform="translate(0, 563)">
+    <rect x="20" y="2" width="940" height="50" rx="8" fill="#161b22" />
+    <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#9</text>
+    <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">SolidJS 2 (@solidjs/signals) v2.0.4</text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Create: 168.49 µs | Frame p50: 103.25 µs | p95: <tspan fill="#f87171">182.15 µs</tspan> | Alloc: 3376 B</text>
+    <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
+    <rect x="455" y="21" width="33" height="12" rx="4" fill="#64748b" />
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">1214.64 µs</text>
+    <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">8.44×</text>
+  </g>
+  <g transform="translate(0, 619)">
+    <rect x="20" y="2" width="940" height="50" rx="8" fill="#0d1117" />
+    <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#10</text>
+    <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">Svelte 5 (Runes) v5.59.2</text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Create: 165.61 µs | Frame p50: 198.28 µs | p95: <tspan fill="#f87171">365.86 µs</tspan> | Alloc: 13400 B</text>
+    <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
+    <rect x="455" y="21" width="17" height="12" rx="4" fill="#64748b" />
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">2348.68 µs</text>
+    <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">16.33×</text>
+  </g>
+  <g transform="translate(0, 675)">
+    <rect x="20" y="2" width="940" height="50" rx="8" fill="#161b22" />
+    <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#11</text>
+    <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">$mol ($mol_wire_solo) v1.0.1859</text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Create: 130.03 µs | Frame p50: 203.18 µs | p95: <tspan fill="#f87171">416.86 µs</tspan> | Alloc: 10136 B</text>
+    <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
+    <rect x="455" y="21" width="16" height="12" rx="4" fill="#64748b" />
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">2448.68 µs</text>
+    <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">17.02×</text>
+  </g>
+  <text x="32" y="765" fill="#6e7681" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Generated: 2026-11-29T16:49:11.179Z | Score = 10 × Frame p50 + Frame p95 over 1000 frames (lower is better)</text>
+  <text x="32" y="785" fill="#6e7681" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Frame p95 tail: <tspan fill="#38bdf8">≤40 µs tight</tspan> | <tspan fill="#f59e0b">40–110 µs moderate</tspan> | <tspan fill="#f87171">&gt;110 µs scheduler/GC jitter</tspan></text>
+</svg>
