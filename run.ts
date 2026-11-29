@@ -150,67 +150,67 @@ const ENGINES: readonly EngineDefinition[] = [
       }
     },
   },
-  // {
-  //   id: 'mol',
-  //   pkg: 'mol_wire_lib',
-  //   name: '$mol ($mol_wire_solo)',
-  //   setup: async (listener) => {
-  //     const molPkg = await import('mol_wire_lib')
-  //     const mol = (molPkg.default ?? molPkg) as { $mol_wire_solo: any }
-  //     const Solo = mol.$mol_wire_solo
-  //     const mem = (proto: object, key: string) => {
-  //       const desc = Object.getOwnPropertyDescriptor(proto, key)!
-  //       Object.defineProperty(proto, key, Solo(proto, key, desc))
-  //     }
-
-  //     class DiamondGraph {
-  //       entry(next = 0) { return next }
-  //       a() { return this.entry() }
-  //       b() { return this.a() + 1 }
-  //       c() { return this.a() + 1 }
-  //       d() { return this.b() + this.c() }
-  //       e() { return this.d() + 1 }
-  //       f() { return this.d() + this.e() }
-  //       g() { return this.d() + this.e() }
-  //       h() { return this.f() + this.g() }
-  //     }
-  //     for (const k of ['entry', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']) {
-  //       mem(DiamondGraph.prototype, k)
-  //     }
-
-  //     const graph = new DiamondGraph()
-  //     listener(graph.h())
-
-  //     return (i) => {
-  //       graph.entry(i)
-  //       listener(graph.h())
-  //     }
-  //   },
-  // },
   {
     id: 'mol',
     pkg: 'mol_wire_lib',
-    name: '$mol ($mol_wire_atom)',
+    name: '$mol ($mol_wire_solo)',
     setup: async (listener) => {
       const molPkg = await import('mol_wire_lib')
-      const mol = (molPkg.default ?? molPkg) as { $mol_wire_atom: any }
-      const Atom = mol.$mol_wire_atom
-      const entry = new Atom('entry', (next: number = 0) => next)
-      const a = new Atom('mA', () => entry.sync())
-      const b = new Atom('mB', () => a.sync() + 1)
-      const c = new Atom('mC', () => a.sync() + 1)
-      const d = new Atom('mD', () => b.sync() + c.sync())
-      const e = new Atom('mE', () => d.sync() + 1)
-      const f = new Atom('mF', () => d.sync() + e.sync())
-      const g = new Atom('mG', () => d.sync() + e.sync())
-      const h = new Atom('mH', () => f.sync() + g.sync())
-      listener(h.sync())
+      const mol = (molPkg.default ?? molPkg) as { $mol_wire_solo: any }
+      const Solo = mol.$mol_wire_solo
+      const mem = (proto: object, key: string) => {
+        const desc = Object.getOwnPropertyDescriptor(proto, key)!
+        Object.defineProperty(proto, key, Solo(proto, key, desc))
+      }
+
+      class DiamondGraph {
+        entry(next = 0) { return next }
+        a() { return this.entry() }
+        b() { return this.a() + 1 }
+        c() { return this.a() + 1 }
+        d() { return this.b() + this.c() }
+        e() { return this.d() + 1 }
+        f() { return this.d() + this.e() }
+        g() { return this.d() + this.e() }
+        h() { return this.f() + this.g() }
+      }
+      for (const k of ['entry', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']) {
+        mem(DiamondGraph.prototype, k)
+      }
+
+      const graph = new DiamondGraph()
+      listener(graph.h())
+
       return (i) => {
-        entry.put(i)
-        listener(h.sync())
+        graph.entry(i)
+        listener(graph.h())
       }
     },
   },
+  // {
+  //   id: 'mol',
+  //   pkg: 'mol_wire_lib',
+  //   name: '$mol ($mol_wire_atom)',
+  //   setup: async (listener) => {
+  //     const molPkg = await import('mol_wire_lib')
+  //     const mol = (molPkg.default ?? molPkg) as { $mol_wire_atom: any }
+  //     const Atom = mol.$mol_wire_atom
+  //     const entry = new Atom('entry', (next: number = 0) => next)
+  //     const a = new Atom('mA', () => entry.sync())
+  //     const b = new Atom('mB', () => a.sync() + 1)
+  //     const c = new Atom('mC', () => a.sync() + 1)
+  //     const d = new Atom('mD', () => b.sync() + c.sync())
+  //     const e = new Atom('mE', () => d.sync() + 1)
+  //     const f = new Atom('mF', () => d.sync() + e.sync())
+  //     const g = new Atom('mG', () => d.sync() + e.sync())
+  //     const h = new Atom('mH', () => f.sync() + g.sync())
+  //     listener(h.sync())
+  //     return (i) => {
+  //       entry.put(i)
+  //       listener(h.sync())
+  //     }
+  //   },
+  // },
   {
     id: 'solid2',
     pkg: '@solidjs/signals',
