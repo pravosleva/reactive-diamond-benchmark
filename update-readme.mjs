@@ -68,7 +68,7 @@ const asciiDiagram = [
 
 const markdown = `# reactive-diamond-benchmark
 
-Воспроизводимый бенчмарк **покадровой латентности** и **скорости создания** классического 9-узлового ромбовидного графа (по методике \`bench_computed.ts\` из репозитория Reatom) для **${ rows.length } реактивных движков** в изолированных процессах Node.js (\`--expose-gc\`).
+Воспроизводимый бенчмарк **покадровой латентности** и **скорости создания** классического 9-узлового ромбовидного графа (по методике [\`bench_computed.ts\` из репозитория Reatom](https://github.com/reatom/reatom/blob/v1001/packages/core/bench/bench_computed.ts)) для **${ rows.length } реактивных движков** в изолированных процессах Node.js (\`--expose-gc\`).
 
 ![Reactive Engines Diamond Benchmark](./results/last-benchmark.png)
 
