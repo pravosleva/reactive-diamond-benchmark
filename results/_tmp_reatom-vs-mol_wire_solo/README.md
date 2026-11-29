@@ -2,7 +2,7 @@
 
 Воспроизводимый бенчмарк **покадровой латентности** и **скорости создания** классического 9-узлового ромбовидного графа (по методике `bench_computed.ts` из репозитория Reatom) для **11 реактивных движков** в изолированных процессах Node.js (`--expose-gc`).
 
-![Reactive Engines Diamond Benchmark](./results/last-benchmark.png)
+![Reactive Engines Diamond Benchmark](./results/_tmp_reatom-vs-mol_wire_solo/last-benchmark.png)
 
 ## 1. Результаты последнего прогона
 
