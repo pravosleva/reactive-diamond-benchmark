@@ -12,6 +12,7 @@ if (!fs.existsSync(jsonPath)) {
 
 const data = JSON.parse(fs.readFileSync(jsonPath, 'utf8'))
 const rows = data.results
+const baselines = data.baselines ?? []
 
 const escapeXml = (str) =>
   String(str ?? '')
@@ -25,7 +26,9 @@ const width = 980
 const headerHeight = 115
 const rowHeight = 56
 const footerHeight = 76
-const height = headerHeight + rows.length * rowHeight + footerHeight
+const separatorGap = baselines.length > 0 ? 18 : 0
+const height =
+  headerHeight + (rows.length + baselines.length) * rowHeight + separatorGap + footerHeight
 
 const bestScore = Number(rows.at(0)['Diamond Score (µs)'])
 const barMaxWidth = 280
@@ -64,6 +67,32 @@ const rowsSvg = rows
   })
   .join('\n')
 
+const baselinesSvg = baselines
+  .map((r, idx) => {
+    const y = headerHeight + rows.length * rowHeight + separatorGap + idx * rowHeight
+    const score = Number(r['Diamond Score (µs)'])
+    const barWidth = Math.max(8, Math.round((bestScore / Math.max(score, 0.01)) * barMaxWidth))
+    const p95Val = Number(r['Frame p95 (µs)'])
+    const ratioText = `${ (score / Math.max(bestScore, 0.01)).toFixed(2) }×`
+    const titleText = r.Version ? `${ r.Engine } (${ r.Version })` : r.Engine
+    const subtitle = `Create: ${ r['Create p50 (µs)'] } µs | Frame p50: ${ r['Frame p50 (µs)'] } µs | p95: ${ p95Val.toFixed(2) } µs | Alloc: ${ r['Frame Alloc (B)'] } B`
+
+    return [
+      `  <g transform="translate(0, ${ y })">`,
+      `    <rect x="20" y="2" width="${ width - 40 }" height="${ rowHeight - 6 }" rx="8" fill="#161b22" stroke="#30363d" stroke-dasharray="4,3" stroke-width="1" />`,
+      `    <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', monospace" font-size="13" font-weight="700">REF</text>`,
+      `    <text x="80" y="27" fill="#c9d1d9" font-family="'DejaVu Sans', sans-serif" font-size="14" font-style="italic">${ escapeXml(titleText) }</text>`,
+      `    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', monospace" font-size="11">${ escapeXml(subtitle) }</text>`,
+      `    <rect x="${ barStartX }" y="21" width="${ barMaxWidth }" height="12" rx="4" fill="#21262d" />`,
+      `    <rect x="${ barStartX }" y="21" width="${ Math.min(barMaxWidth, barWidth) }" height="12" rx="4" fill="#484f58" />`,
+      `    <text x="${ barStartX + barMaxWidth + 16 }" y="32" fill="#c9d1d9" font-family="'DejaVu Sans Mono', monospace" font-size="13" font-weight="700">${ escapeXml(score.toFixed(2)) } µs</text>`,
+      `    <text x="${ width - 38 }" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', monospace" font-size="13">${ escapeXml(ratioText) }</text>`,
+      `  </g>`,
+    ].join('\n')
+  })
+  .join('\n')
+
+
 const subtitleHeader = `Node.js ${ data.nodeVersion } (${ data.platform }) | ${ data.cpuModel } | Isolated V8 (--expose-gc)`
 const footerLine1 = `Generated: ${ data.timestamp } | Score = 10 × Frame p50 + Frame p95 over ${ data.frameIterations } frames (lower is better)`
 
@@ -78,6 +107,10 @@ const svgContent = [
   `  <text x="${ width - 38 }" y="96" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11" font-weight="700">SCORE / RATIO</text>`,
   `  <line x1="20" y1="105" x2="${ width - 20 }" y2="105" stroke="#21262d" stroke-width="1" />`,
   rowsSvg,
+  baselines.length > 0
+    ? `  <line x1="20" y1="${ headerHeight + rows.length * rowHeight + 7 }" x2="${ width - 20 }" y2="${ headerHeight + rows.length * rowHeight + 7 }" stroke="#30363d" stroke-dasharray="4,4" stroke-width="1" />`
+    : '',
+  baselinesSvg,
   `  <text x="32" y="${ height - 42 }" fill="#6e7681" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">${ escapeXml(footerLine1) }</text>`,
   `  <text x="32" y="${ height - 22 }" fill="#6e7681" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Frame p95 tail: <tspan fill="#38bdf8">≤40 µs tight</tspan> | <tspan fill="#f59e0b">40–110 µs moderate</tspan> | <tspan fill="#f87171">&gt;110 µs scheduler/GC jitter</tspan></text>`,
   `</svg>`,

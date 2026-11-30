@@ -390,6 +390,69 @@ const ENGINES: readonly EngineDefinition[] = [
   },
 ]
 
+const BASELINES: readonly EngineDefinition[] = [
+  {
+    id: 'baseline-naive',
+    pkg: 'node',
+    name: 'Baseline: Naive (full recalc)',
+    setup: async (listener) => {
+      let entry = 0
+      const a = () => entry
+      const b = () => a() + 1
+      const c = () => a() + 1
+      const d = () => b() + c()
+      const e = () => d() + 1
+      const f = () => d() + e()
+      const g = () => d() + e()
+      const h = () => f() + g()
+      listener(h())
+      return (i) => {
+        entry = i
+        listener(h())
+      }
+    },
+  },
+  {
+    id: 'baseline-manual',
+    pkg: 'node',
+    name: 'Baseline: Manual (ideal order)',
+    setup: async (listener) => {
+      let entry = 0
+      let vA = 0
+      let vB = 1
+      let vC = 1
+      let vD = 2
+      let vE = 3
+      let vF = 5
+      let vG = 5
+      let vH = 10
+      listener(vH)
+      return (i) => {
+        if (i === entry) return
+        entry = i
+        const nA = entry
+        if (nA !== vA) {
+          vA = nA
+          vB = vA + 1
+          vC = vA + 1
+          const nD = vB + vC
+          if (nD !== vD) {
+            vD = nD
+            vE = vD + 1
+            vF = vD + vE
+            vG = vD + vE
+            const nH = vF + vG
+            if (nH !== vH) {
+              vH = nH
+              listener(vH)
+            }
+          }
+        }
+      }
+    },
+  },
+]
+
 async function measureDiamond(entry: EngineDefinition): Promise<RawDiamondMetrics> {
   const ref = { value: 0 }
   const creationTimesUs: number[] = []
@@ -455,15 +518,31 @@ async function measureDiamond(entry: EngineDefinition): Promise<RawDiamondMetric
 const onlyArg = process.argv.find((a) => a.startsWith('--only='))
 
 if (onlyArg) {
+  // const targetId = onlyArg.slice('--only='.length)
+  // const entry = ENGINES.find((e) => e.id === targetId)
+  // if (!entry) {
+  //   process.stderr.write(`Unknown engine id: ${targetId}\n`)
+  //   process.exit(1)
+  // }
+  // try {
+  //   const result = await measureDiamond(entry)
+  //   result.Version = getPackageVersion(entry.pkg)
+  //   process.stdout.write(`__RESULT__:${JSON.stringify(result)}\n`)
+  //   process.exit(0)
+  // } catch (err) {
+  //   process.stderr.write(`${(err as Error).message}\n`)
+  //   process.exit(1)
+  // }
+
   const targetId = onlyArg.slice('--only='.length)
-  const entry = ENGINES.find((e) => e.id === targetId)
+  const entry = [...ENGINES, ...BASELINES].find((e) => e.id === targetId)
   if (!entry) {
     process.stderr.write(`Unknown engine id: ${targetId}\n`)
     process.exit(1)
   }
   try {
     const result = await measureDiamond(entry)
-    result.Version = getPackageVersion(entry.pkg)
+    result.Version = entry.pkg === 'node' ? 'native JS' : getPackageVersion(entry.pkg)
     process.stdout.write(`__RESULT__:${JSON.stringify(result)}\n`)
     process.exit(0)
   } catch (err) {
@@ -480,6 +559,13 @@ if (onlyArg) {
     public rawResults = this.engine.signal<RawDiamondMetrics[]>([], 'diamond:rawResults')
 
     public processedCount = this.engine.signal(0, 'diamond:processedCount')
+
+    public baselineResults = this.engine.signal<RawDiamondMetrics[]>(
+      [],
+      'diamond:baselineResults'
+    )
+
+    public baselinesFinished = this.engine.signal(false, 'diamond:baselinesFinished')
 
     public rankedResults = this.engine.computed<RankedDiamondMetrics[]>(() => {
       const list = [...this.rawResults.value]
@@ -503,6 +589,7 @@ if (onlyArg) {
         frameIterations: 1000,
         isolatedProcesses: true,
         results: this.rankedResults.value,
+        baselines: this.baselineResults.value,
       }),
       'diamond:reportData'
     )
@@ -561,6 +648,17 @@ if (onlyArg) {
     }
 
     public async startAll(engines: readonly EngineDefinition[]): Promise<void> {
+      const collectedBaselines: RawDiamondMetrics[] = []
+      for (let b = 0; b < BASELINES.length; b++) {
+        await sleep(300)
+        const res = await this.runWorker(BASELINES[b], b, BASELINES.length)
+        if (res) collectedBaselines.push(res)
+      }
+      this.engine.batch(() => {
+        this.baselineResults.value = collectedBaselines
+        this.baselinesFinished.value = true
+      })
+
       if (engines.length > 0) {
         // Холостой прогрев загрузчика Node.js и дискового кэша ОС перед первым замером
         // Чтобы первый участник не платил за холодный кэш ОС/Node
@@ -585,7 +683,9 @@ if (onlyArg) {
   void orchestrator.startAll(ENGINES)
 
   await orchestratorEngine.when(
-    () => orchestrator.processedCount.value === ENGINES.length
+    () =>
+      orchestrator.processedCount.value === ENGINES.length &&
+      orchestrator.baselinesFinished.value
   )
 
   console.log(
