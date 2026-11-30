@@ -59,6 +59,8 @@ function forceGc(): void {
   }
 }
 
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
 const ENGINES: readonly EngineDefinition[] = [
   {
     id: 'reactive-engine',
@@ -135,14 +137,30 @@ const ENGINES: readonly EngineDefinition[] = [
       configure({ enforceActions: 'never' })
       const proxy = makeAutoObservable({
         entry: 0,
-        get a() { return this.entry },
-        get b() { return this.a + 1 },
-        get c() { return this.a + 1 },
-        get d() { return this.b + this.c },
-        get e() { return this.d + 1 },
-        get f() { return this.d + this.e },
-        get g() { return this.d + this.e },
-        get h() { return this.f + this.g },
+        get a() {
+          return this.entry
+        },
+        get b() {
+          return this.a + 1
+        },
+        get c() {
+          return this.a + 1
+        },
+        get d() {
+          return this.b + this.c
+        },
+        get e() {
+          return this.d + 1
+        },
+        get f() {
+          return this.d + this.e
+        },
+        get g() {
+          return this.d + this.e
+        },
+        get h() {
+          return this.f + this.g
+        },
       })
       autorun(() => listener(proxy.h))
       return (i) => {
@@ -164,15 +182,33 @@ const ENGINES: readonly EngineDefinition[] = [
       }
 
       class DiamondGraph {
-        entry(next = 0) { return next }
-        a() { return this.entry() }
-        b() { return this.a() + 1 }
-        c() { return this.a() + 1 }
-        d() { return this.b() + this.c() }
-        e() { return this.d() + 1 }
-        f() { return this.d() + this.e() }
-        g() { return this.d() + this.e() }
-        h() { return this.f() + this.g() }
+        entry(next = 0) {
+          return next
+        }
+        a() {
+          return this.entry()
+        }
+        b() {
+          return this.a() + 1
+        }
+        c() {
+          return this.a() + 1
+        }
+        d() {
+          return this.b() + this.c()
+        }
+        e() {
+          return this.d() + 1
+        }
+        f() {
+          return this.d() + this.e()
+        }
+        g() {
+          return this.d() + this.e()
+        }
+        h() {
+          return this.f() + this.g()
+        }
       }
       for (const k of ['entry', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']) {
         mem(DiamondGraph.prototype, k)
@@ -216,7 +252,8 @@ const ENGINES: readonly EngineDefinition[] = [
     pkg: '@solidjs/signals',
     name: 'SolidJS 2 (@solidjs/signals)',
     setup: async (listener) => {
-      const { createSignal, createMemo, createEffect, createRoot, flush } = await import('@solidjs/signals')
+      const { createSignal, createMemo, createEffect, createRoot, flush } =
+        await import('@solidjs/signals')
       let setEntry!: (v: number) => number
       createRoot(() => {
         const [entry, update] = createSignal(0)
@@ -229,7 +266,10 @@ const ENGINES: readonly EngineDefinition[] = [
         const f = createMemo(() => d() + e())
         const g = createMemo(() => d() + e())
         const h = createMemo(() => f() + g())
-        createEffect(() => h(), (v) => listener(v))
+        createEffect(
+          () => h(),
+          (v) => listener(v)
+        )
       })
       flush()
       return (i) => {
@@ -351,176 +391,214 @@ const ENGINES: readonly EngineDefinition[] = [
 ]
 
 async function measureDiamond(entry: EngineDefinition): Promise<RawDiamondMetrics> {
-const ref = { value: 0 }
-const creationTimesUs: number[] = []
-let update!: UpdateLeaf
-// 1. Замер скорости создания и связывания графа (10 попыток, медиана p50)
-for (let c = 0; c < 10; c++) {
-const t0 = performance.now()
-update = await entry.setup((v) => {
-ref.value = v
-})
-const dtUs = (performance.now() - t0) * 1000
-creationTimesUs.push(dtUs)
-update(-1)
-assert.equal(ref.value, 2, `[${entry.name}] Неверное начальное значение h(-1) = ${ref.value}`)
+  const ref = { value: 0 }
+  const creationTimesUs: number[] = []
+  let update!: UpdateLeaf
+  // 1. Замер скорости создания и связывания графа (10 попыток, медиана p50)
+  for (let c = 0; c < 10; c++) {
+    const t0 = performance.now()
+    update = await entry.setup((v) => {
+      ref.value = v
+    })
+    const dtUs = (performance.now() - t0) * 1000
+    creationTimesUs.push(dtUs)
+    update(-1)
+    assert.equal(
+      ref.value,
+      2,
+      `[${entry.name}] Неверное начальное значение h(-1) = ${ref.value}`
+    )
+  }
+  // 2. Прогрев JIT (300 кадров)
+  for (let w = 0; w < 300; w++) {
+    const input = w % 2
+    update(input)
+    assert.equal(ref.value, 8 * input + 10)
+  }
+  // 3. Покадровый замер (1 000 кадров с возвратом в event loop между кадрами)
+  const FRAME_ITERS = 1000
+  const frameDurationsUs: number[] = []
+  const frameMemDeltas: number[] = []
+  for (let i = 0; i < FRAME_ITERS; i++) {
+    const input = i % 2
+    forceGc()
+    const memBefore = process.memoryUsage().heapUsed
+    const t0 = performance.now()
+    update(input)
+    const dtUs = (performance.now() - t0) * 1000
+    const memAfter = process.memoryUsage().heapUsed
+    assert.equal(
+      ref.value,
+      8 * input + 10,
+      `[${entry.name}] Ошибка вычисления на кадре ${i}`
+    )
+    frameDurationsUs.push(dtUs)
+    frameMemDeltas.push(Math.max(0, memAfter - memBefore))
+    await new Promise((resolve) => setTimeout(resolve, 0))
+  }
+  const createP50 = quantile(creationTimesUs, 0.5)
+  const frameP50 = quantile(frameDurationsUs, 0.5)
+  const frameP95 = quantile(frameDurationsUs, 0.95)
+  const frameAlloc = quantile(frameMemDeltas, 0.5)
+  // Композитный индекс латентности: 10 кадров p50 + 1 хвост p95
+  const diamondScore = frameP50 * 10 + frameP95
+  return {
+    Engine: entry.name,
+    'Create p50 (µs)': Number(createP50.toFixed(2)),
+    'Frame p50 (µs)': Number(frameP50.toFixed(2)),
+    'Frame p95 (µs)': Number(frameP95.toFixed(2)),
+    'Frame Alloc (B)': Number(frameAlloc.toFixed(1)),
+    'Diamond Score (µs)': Number(diamondScore.toFixed(2)),
+  }
 }
-// 2. Прогрев JIT (300 кадров)
-for (let w = 0; w < 300; w++) {
-const input = w % 2
-update(input)
-assert.equal(ref.value, 8 * input + 10)
-}
-// 3. Покадровый замер (1 000 кадров с возвратом в event loop между кадрами)
-const FRAME_ITERS = 1000
-const frameDurationsUs: number[] = []
-const frameMemDeltas: number[] = []
-for (let i = 0; i < FRAME_ITERS; i++) {
-const input = i % 2
-forceGc()
-const memBefore = process.memoryUsage().heapUsed
-const t0 = performance.now()
-update(input)
-const dtUs = (performance.now() - t0) * 1000
-const memAfter = process.memoryUsage().heapUsed
-assert.equal(ref.value, 8 * input + 10, `[${entry.name}] Ошибка вычисления на кадре ${i}`)
-frameDurationsUs.push(dtUs)
-frameMemDeltas.push(Math.max(0, memAfter - memBefore))
-await new Promise((resolve) => setTimeout(resolve, 0))
-}
-const createP50 = quantile(creationTimesUs, 0.5)
-const frameP50 = quantile(frameDurationsUs, 0.5)
-const frameP95 = quantile(frameDurationsUs, 0.95)
-const frameAlloc = quantile(frameMemDeltas, 0.5)
-// Композитный индекс латентности: 10 кадров p50 + 1 хвост p95
-const diamondScore = frameP50 * 10 + frameP95
-return {
-Engine: entry.name,
-'Create p50 (µs)': Number(createP50.toFixed(2)),
-'Frame p50 (µs)': Number(frameP50.toFixed(2)),
-'Frame p95 (µs)': Number(frameP95.toFixed(2)),
-'Frame Alloc (B)': Number(frameAlloc.toFixed(1)),
-'Diamond Score (µs)': Number(diamondScore.toFixed(2)),
-}
-}
+
 const onlyArg = process.argv.find((a) => a.startsWith('--only='))
+
 if (onlyArg) {
-const targetId = onlyArg.slice('--only='.length)
-const entry = ENGINES.find((e) => e.id === targetId)
-if (!entry) {
-process.stderr.write(`Unknown engine id: ${targetId}\n`)
-process.exit(1)
-}
-try {
-const result = await measureDiamond(entry)
-result.Version = getPackageVersion(entry.pkg)
-process.stdout.write(`__RESULT__:${JSON.stringify(result)}\n`)
-process.exit(0)
-} catch (err) {
-process.stderr.write(`${(err as Error).message}\n`)
-process.exit(1)
-}
+  const targetId = onlyArg.slice('--only='.length)
+  const entry = ENGINES.find((e) => e.id === targetId)
+  if (!entry) {
+    process.stderr.write(`Unknown engine id: ${targetId}\n`)
+    process.exit(1)
+  }
+  try {
+    const result = await measureDiamond(entry)
+    result.Version = getPackageVersion(entry.pkg)
+    process.stdout.write(`__RESULT__:${JSON.stringify(result)}\n`)
+    process.exit(0)
+  } catch (err) {
+    process.stderr.write(`${(err as Error).message}\n`)
+    process.exit(1)
+  }
 } else {
-const scriptPath = fileURLToPath(import.meta.url)
-const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms))
-const FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏']
-const isTTY = Boolean(process.stdout.isTTY)
-class DiamondBenchmarkOrchestratorService extends AbstractService {
-constructor(engine: ReactiveEngine) {
-super(engine)
-}
-public rawResults = this.engine.signal<RawDiamondMetrics[]>([], 'diamond:rawResults')
-public processedCount = this.engine.signal(0, 'diamond:processedCount')
-public rankedResults = this.engine.computed<RankedDiamondMetrics[]>(() => {
-const list = [...this.rawResults.value]
-if (list.length === 0) return []
-list.sort((a, b) => a['Diamond Score (µs)'] - b['Diamond Score (µs)'])
-const best = list[0]['Diamond Score (µs)']
-return list.map((row, idx) => ({
-Rank: idx + 1,
-...row,
-Ratio: `${(row['Diamond Score (µs)'] / Math.max(best, 0.01)).toFixed(2)}×`,
-}))
-}, 'diamond:rankedResults')
-public reportData = this.engine.computed(() => ({
-timestamp: new Date().toISOString(),
-nodeVersion: process.version,
-platform: `${os.platform()} ${os.arch()}`,
-cpuModel: os.cpus().at(0)?.model?.trim() || 'Unknown CPU',
-creationTries: 10,
-frameIterations: 1000,
-isolatedProcesses: true,
-results: this.rankedResults.value,
-}), 'diamond:reportData')
-private runWorker(
-engine: EngineDefinition,
-index: number,
-total: number
-): Promise<RawDiamondMetrics | null> {
-return new Promise((resolve) => {
-const prefix = `   [${index + 1}/${total}] ${engine.name}`
-const startedAt = performance.now()
-let frameIdx = 0
-let timer: NodeJS.Timeout | null = null
-if (isTTY) {
-timer = setInterval(() => {
-const sec = ((performance.now() - startedAt) / 1000).toFixed(1)
-const frame = FRAMES[frameIdx++ % FRAMES.length]
-process.stdout.write(`\r\x1b[K${prefix} ${frame} (${sec}s)`)
-}, 80)
-} else {
-process.stdout.write(`${prefix}... `)
-}
-execFile(
-process.execPath,
-['--expose-gc', '--conditions=browser', scriptPath, `--only=${engine.id}`],
-{ encoding: 'utf8' },
-(err, stdout, stderr) => {
-if (timer) clearInterval(timer)
-if (isTTY) process.stdout.write('\r\x1b[K')
-if (err) {
-console.log(`${prefix} ⛔ пропущен (${stderr?.toString().trim() || err.message})`)
-resolve(null)
-return
-}
-const marker = stdout.split('\n').find((line) => line.startsWith('__RESULT__:'))
-if (!marker) {
-console.log(`${prefix} ⛔ пропущен (нет вывода)`)
-resolve(null)
-return
-}
-const parsed = JSON.parse(marker.slice('__RESULT__:'.length)) as RawDiamondMetrics
-console.log(
-`${prefix} ✔ (Create p50: ${parsed['Create p50 (µs)']} µs | Frame p50: ${parsed['Frame p50 (µs)']} µs | p95: ${parsed['Frame p95 (µs)']} µs | Alloc: ${parsed['Frame Alloc (B)']} B)`
-)
-resolve(parsed)
-}
-)
-})
-}
-public async startAll(engines: readonly EngineDefinition[]): Promise<void> {
-for (let i = 0; i < engines.length; i++) {
-const res = await this.runWorker(engines[i], i, engines.length)
-this.engine.batch(() => {
-if (res) this.rawResults.value = [...this.rawResults.value, res]
-this.processedCount.value = i + 1
-})
-if (i < engines.length - 1) await sleep(300)
-}
-}
-}
-const orchestratorEngine = new ReactiveEngine()
-const orchestrator = orchestratorEngine.inject(DiamondBenchmarkOrchestratorService)
-void orchestrator.startAll(ENGINES)
-await orchestratorEngine.when(() => orchestrator.processedCount.value === ENGINES.length)
-console.log('\n💎 Покадровая латентность ромбовидного графа (9 узлов, 1 000 кадров, изолированные V8):\n')
-console.table(orchestrator.rankedResults.value)
-const resultsDir = new URL('./results/', import.meta.url)
-fs.mkdirSync(resultsDir, { recursive: true })
-fs.writeFileSync(
-new URL('./last-benchmark.json', resultsDir),
-JSON.stringify(orchestrator.reportData.value, null, 2)
-)
-orchestratorEngine.destroy()
-process.exit(0)
+  const scriptPath = fileURLToPath(import.meta.url)
+  const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms))
+  const FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏']
+  const isTTY = Boolean(process.stdout.isTTY)
+
+  class DiamondBenchmarkOrchestratorService extends AbstractService {
+    public rawResults = this.engine.signal<RawDiamondMetrics[]>([], 'diamond:rawResults')
+
+    public processedCount = this.engine.signal(0, 'diamond:processedCount')
+
+    public rankedResults = this.engine.computed<RankedDiamondMetrics[]>(() => {
+      const list = [...this.rawResults.value]
+      if (list.length === 0) return []
+      list.sort((a, b) => a['Diamond Score (µs)'] - b['Diamond Score (µs)'])
+      const best = list[0]['Diamond Score (µs)']
+      return list.map((row, idx) => ({
+        Rank: idx + 1,
+        ...row,
+        Ratio: `${(row['Diamond Score (µs)'] / Math.max(best, 0.01)).toFixed(2)}×`,
+      }))
+    }, 'diamond:rankedResults')
+
+    public reportData = this.engine.computed(
+      () => ({
+        timestamp: new Date().toISOString(),
+        nodeVersion: process.version,
+        platform: `${os.platform()} ${os.arch()}`,
+        cpuModel: os.cpus().at(0)?.model?.trim() || 'Unknown CPU',
+        creationTries: 10,
+        frameIterations: 1000,
+        isolatedProcesses: true,
+        results: this.rankedResults.value,
+      }),
+      'diamond:reportData'
+    )
+
+    private runWorker(
+      engine: EngineDefinition,
+      index: number,
+      total: number
+    ): Promise<RawDiamondMetrics | null> {
+      return new Promise((resolve) => {
+        const prefix = `   [${index + 1}/${total}] ${engine.name}`
+        const startedAt = performance.now()
+        let frameIdx = 0
+        let timer: NodeJS.Timeout | null = null
+        if (isTTY) {
+          timer = setInterval(() => {
+            const sec = ((performance.now() - startedAt) / 1000).toFixed(1)
+            const frame = FRAMES[frameIdx++ % FRAMES.length]
+            process.stdout.write(`\r\x1b[K${prefix} ${frame} (${sec}s)`)
+          }, 80)
+        } else {
+          process.stdout.write(`${prefix}... `)
+        }
+        execFile(
+          process.execPath,
+          ['--expose-gc', '--conditions=browser', scriptPath, `--only=${engine.id}`],
+          { encoding: 'utf8' },
+          (err, stdout, stderr) => {
+            if (timer) clearInterval(timer)
+            if (isTTY) process.stdout.write('\r\x1b[K')
+            if (err) {
+              console.log(
+                `${prefix} ⛔ пропущен (${stderr?.toString().trim() || err.message})`
+              )
+              resolve(null)
+              return
+            }
+            const marker = stdout
+              .split('\n')
+              .find((line) => line.startsWith('__RESULT__:'))
+            if (!marker) {
+              console.log(`${prefix} ⛔ пропущен (нет вывода)`)
+              resolve(null)
+              return
+            }
+            const parsed = JSON.parse(
+              marker.slice('__RESULT__:'.length)
+            ) as RawDiamondMetrics
+            console.log(
+              `${prefix} ✔ (Create p50: ${parsed['Create p50 (µs)']} µs | Frame p50: ${parsed['Frame p50 (µs)']} µs | p95: ${parsed['Frame p95 (µs)']} µs | Alloc: ${parsed['Frame Alloc (B)']} B)`
+            )
+            resolve(parsed)
+          }
+        )
+      })
+    }
+
+    public async startAll(engines: readonly EngineDefinition[]): Promise<void> {
+      if (engines.length > 0) {
+        // Холостой прогрев загрузчика Node.js и дискового кэша ОС перед первым замером
+        // Чтобы первый участник не платил за холодный кэш ОС/Node
+        await this.runWorker(engines[0], -1, engines.length)
+      }
+
+      for (let i = 0; i < engines.length; i++) {
+        await sleep(300)
+        const res = await this.runWorker(engines[i], i, engines.length)
+        this.engine.batch(() => {
+          if (res) this.rawResults.value = [...this.rawResults.value, res]
+          this.processedCount.value = i + 1
+        })
+      }
+    }
+  }
+
+  const orchestratorEngine = new ReactiveEngine()
+
+  const orchestrator = orchestratorEngine.inject(DiamondBenchmarkOrchestratorService)
+
+  void orchestrator.startAll(ENGINES)
+
+  await orchestratorEngine.when(
+    () => orchestrator.processedCount.value === ENGINES.length
+  )
+
+  console.log(
+    '\n💎 Покадровая латентность ромбовидного графа (9 узлов, 1 000 кадров, изолированные V8):\n'
+  )
+  console.table(orchestrator.rankedResults.value)
+
+  const resultsDir = new URL('./results/', import.meta.url)
+  fs.mkdirSync(resultsDir, { recursive: true })
+  fs.writeFileSync(
+    new URL('./last-benchmark.json', resultsDir),
+    JSON.stringify(orchestrator.reportData.value, null, 2)
+  )
+  orchestratorEngine.destroy()
+  process.exit(0)
 }

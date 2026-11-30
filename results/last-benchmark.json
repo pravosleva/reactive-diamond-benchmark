@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-29T21:02:30.489Z",
+  "timestamp": "2026-11-30T09:12:24.753Z",
   "nodeVersion": "v22.20.0",
   "platform": "linux x64",
   "cpuModel": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
@@ -10,123 +10,123 @@
     {
       "Rank": 1,
       "Engine": "alien-signals",
-      "Create p50 (µs)": 36.63,
-      "Frame p50 (µs)": 11.42,
-      "Frame p95 (µs)": 25.99,
+      "Create p50 (µs)": 33.73,
+      "Frame p50 (µs)": 10.99,
+      "Frame p95 (µs)": 26.54,
       "Frame Alloc (B)": 872,
-      "Diamond Score (µs)": 140.24,
+      "Diamond Score (µs)": 136.43,
       "Version": "v3.2.1",
       "Ratio": "1.00×"
     },
     {
       "Rank": 2,
       "Engine": "@preact/signals-core",
-      "Create p50 (µs)": 45.14,
-      "Frame p50 (µs)": 12.67,
-      "Frame p95 (µs)": 31.76,
+      "Create p50 (µs)": 42.08,
+      "Frame p50 (µs)": 12.64,
+      "Frame p95 (µs)": 30.59,
       "Frame Alloc (B)": 664,
-      "Diamond Score (µs)": 158.46,
+      "Diamond Score (µs)": 156.94,
       "Version": "v1.14.5",
-      "Ratio": "1.13×"
+      "Ratio": "1.15×"
     },
     {
       "Rank": 3,
       "Engine": "@angular/core (Signals)",
-      "Create p50 (µs)": 48.03,
-      "Frame p50 (µs)": 14.74,
-      "Frame p95 (µs)": 23.96,
+      "Create p50 (µs)": 41.51,
+      "Frame p50 (µs)": 14.14,
+      "Frame p95 (µs)": 21.02,
       "Frame Alloc (B)": 464,
-      "Diamond Score (µs)": 171.32,
+      "Diamond Score (µs)": 162.4,
       "Version": "v22.3.0",
-      "Ratio": "1.22×"
+      "Ratio": "1.19×"
     },
     {
       "Rank": 4,
       "Engine": "@pravosleva/reactive-engine",
-      "Create p50 (µs)": 57.7,
-      "Frame p50 (µs)": 14.01,
-      "Frame p95 (µs)": 32.35,
+      "Create p50 (µs)": 62.2,
+      "Frame p50 (µs)": 15.01,
+      "Frame p95 (µs)": 35.12,
       "Frame Alloc (B)": 704,
-      "Diamond Score (µs)": 172.42,
+      "Diamond Score (µs)": 185.19,
       "Version": "v3.0.6",
-      "Ratio": "1.23×"
+      "Ratio": "1.36×"
     },
     {
       "Rank": 5,
       "Engine": "@vue/reactivity",
-      "Create p50 (µs)": 69.28,
-      "Frame p50 (µs)": 15.21,
-      "Frame p95 (µs)": 39.08,
+      "Create p50 (µs)": 83.86,
+      "Frame p50 (µs)": 18.2,
+      "Frame p95 (µs)": 33.34,
       "Frame Alloc (B)": 608,
-      "Diamond Score (µs)": 191.19,
+      "Diamond Score (µs)": 215.33,
       "Version": "v3.5.46",
-      "Ratio": "1.36×"
+      "Ratio": "1.58×"
     },
     {
       "Rank": 6,
       "Engine": "MobX",
-      "Create p50 (µs)": 208.67,
-      "Frame p50 (µs)": 57.47,
-      "Frame p95 (µs)": 146.9,
+      "Create p50 (µs)": 223.37,
+      "Frame p50 (µs)": 56.39,
+      "Frame p95 (µs)": 99.2,
       "Frame Alloc (B)": 2512,
-      "Diamond Score (µs)": 721.62,
+      "Diamond Score (µs)": 663.14,
       "Version": "v7.1.8",
-      "Ratio": "5.15×"
+      "Ratio": "4.86×"
     },
     {
       "Rank": 7,
       "Engine": "Reatom (@reatom/core)",
-      "Create p50 (µs)": 115.67,
-      "Frame p50 (µs)": 70.51,
-      "Frame p95 (µs)": 109.17,
+      "Create p50 (µs)": 114.24,
+      "Frame p50 (µs)": 70.56,
+      "Frame p95 (µs)": 113.74,
       "Frame Alloc (B)": 6608,
-      "Diamond Score (µs)": 814.31,
+      "Diamond Score (µs)": 819.38,
       "Version": "v1001.3.0",
-      "Ratio": "5.81×"
+      "Ratio": "6.01×"
     },
     {
       "Rank": 8,
       "Engine": "Effector",
-      "Create p50 (µs)": 472.66,
-      "Frame p50 (µs)": 72.87,
-      "Frame p95 (µs)": 152.66,
+      "Create p50 (µs)": 411.69,
+      "Frame p50 (µs)": 69.42,
+      "Frame p95 (µs)": 143.23,
       "Frame Alloc (B)": 14488,
-      "Diamond Score (µs)": 881.39,
+      "Diamond Score (µs)": 837.43,
       "Version": "v23.5.2",
-      "Ratio": "6.28×"
+      "Ratio": "6.14×"
     },
     {
       "Rank": 9,
       "Engine": "SolidJS 2 (@solidjs/signals)",
-      "Create p50 (µs)": 180.38,
-      "Frame p50 (µs)": 98.82,
-      "Frame p95 (µs)": 175.04,
+      "Create p50 (µs)": 170.98,
+      "Frame p50 (µs)": 92.71,
+      "Frame p95 (µs)": 141.38,
       "Frame Alloc (B)": 3376,
-      "Diamond Score (µs)": 1163.28,
+      "Diamond Score (µs)": 1068.46,
       "Version": "v2.0.4",
-      "Ratio": "8.29×"
+      "Ratio": "7.83×"
     },
     {
       "Rank": 10,
-      "Engine": "Svelte 5 (Runes)",
-      "Create p50 (µs)": 148.35,
-      "Frame p50 (µs)": 175.15,
-      "Frame p95 (µs)": 346.61,
-      "Frame Alloc (B)": 13400,
-      "Diamond Score (µs)": 2098.14,
-      "Version": "v5.59.2",
-      "Ratio": "14.96×"
+      "Engine": "$mol ($mol_wire_solo)",
+      "Create p50 (µs)": 121.16,
+      "Frame p50 (µs)": 224.68,
+      "Frame p95 (µs)": 458.09,
+      "Frame Alloc (B)": 10136,
+      "Diamond Score (µs)": 2704.9,
+      "Version": "v1.0.1859",
+      "Ratio": "19.83×"
     },
     {
       "Rank": 11,
-      "Engine": "$mol ($mol_wire_solo)",
-      "Create p50 (µs)": 134.75,
-      "Frame p50 (µs)": 189.42,
-      "Frame p95 (µs)": 318.22,
-      "Frame Alloc (B)": 10136,
-      "Diamond Score (µs)": 2212.43,
-      "Version": "v1.0.1859",
-      "Ratio": "15.78×"
+      "Engine": "Svelte 5 (Runes)",
+      "Create p50 (µs)": 148.5,
+      "Frame p50 (µs)": 237.94,
+      "Frame p95 (µs)": 351.36,
+      "Frame Alloc (B)": 13400,
+      "Diamond Score (µs)": 2730.72,
+      "Version": "v5.59.2",
+      "Ratio": "20.02×"
     }
   ]
 }
