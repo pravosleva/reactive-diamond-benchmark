@@ -37,6 +37,7 @@ if [ ! -d "$PROJECT_DIR/node_modules" ] || [[ "${1:-}" == "--update" ]]; then
     @reatom/core \
     effector \
     svelte \
+    @zakkster/lite-signal \
     @resvg/resvg-js
   yarn add -D --exact --ignore-engines typescript@5.8.2 @types/node@22.13.10
 else

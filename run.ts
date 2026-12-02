@@ -83,6 +83,28 @@ const ENGINES: readonly EngineDefinition[] = [
       }
     },
   },
+    {
+    id: 'lite-signal',
+    pkg: '@zakkster/lite-signal',
+    name: 'lite-signal (@zakkster/lite-signal)',
+    setup: async (listener) => {
+      const { createRegistry } = await import('@zakkster/lite-signal')
+      const r = createRegistry({ maxNodes: 64, maxLinks: 128 })
+      const entry = r.signal(0)
+      const a = r.computed(() => entry())
+      const b = r.computed(() => a() + 1)
+      const c = r.computed(() => a() + 1)
+      const d = r.computed(() => b() + c())
+      const e = r.computed(() => d() + 1)
+      const f = r.computed(() => d() + e())
+      const g = r.computed(() => d() + e())
+      const h = r.computed(() => f() + g())
+      r.effect(() => listener(h()))
+      return (i) => {
+        entry.set(i)
+      }
+    },
+  },
   {
     id: 'vue',
     pkg: '@vue/reactivity',

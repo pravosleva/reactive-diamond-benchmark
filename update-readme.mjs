@@ -30,6 +30,7 @@ const baselineRows = (data.baselines ?? [])
 const shortLabel = (name) =>
   name
     .replace('@pravosleva/reactive-engine', 'r-engine')
+    .replace('lite-signal (@zakkster/lite-signal)', 'lite-signal')
     .replace('@angular/core (Signals)', 'Angular')
     .replace('@vue/reactivity', 'Vue')
     .replace('$mol ($mol_wire_atom)', '$mol')
