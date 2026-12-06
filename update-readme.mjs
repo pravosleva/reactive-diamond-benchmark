@@ -90,7 +90,6 @@ const markdown = `# reactive-diamond-benchmark
 
 ${ tableHeader }
 ${ tableRows }
-
 ${ baselineRows }
 
 ### Попарная матрица коэффициентов (\`Diamond Score\` строки / столбца)

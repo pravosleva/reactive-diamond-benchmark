@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "bench": "bash bench.sh",
-    "upd:svg": "node generate-svg.mjs && node generate-png.mjs && node update-readme.mjs",
+    "upd:svg": "node generate-svg.mjs && node generate-png.mjs",
+    "upd:readme": "node update-readme.mjs",
+    "upd:all": "node generate-svg.mjs && node generate-png.mjs && node update-readme.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
